@@ -9,9 +9,9 @@ islands, three dark lighthouses, and a volcano shrine. Built with Three.js,
 fully offline — no network requests, no build step.
 
 ![Cover — village, lighthouses and the volcano](screenshots/1-cover.jpg)
-![Exploring the village — minimap, quest and landmarks](screenshots/2-village.jpg)
-![On the route to a landmark](screenshots/3-route.jpg)
-![Combat on a quest point](screenshots/4-combat.jpg)
+![Combat — sword combo vs ember slimes, quest and minimap](screenshots/2-combat.jpg)
+![Gliding over the archipelago at dusk](screenshots/3-glide.jpg)
+![Night — lit lighthouse beam and quest shard](screenshots/4-night-lighthouse.jpg)
 
 ## The loop
 

@@ -291,6 +291,13 @@ body.photo #stats,body.photo #quest,body.photo #compass,body.photo #clock,body.p
 <script src="assets/three.min.js"></script>
 <script src="ember-weather.js"></script>
 <script src="ember-journal.js"></script>
+<script src="ember-quests.js"></script>
+<script src="ember-crafting.js"></script>
+<script src="ember-wildlife.js"></script>
+<script src="ember-audio.js"></script>
+<script src="ember-dungeons.js"></script>
+<script src="ember-sailing.js"></script>
+<script src="ember-companions.js"></script>
 <script>
 "use strict";
 function initGame(){
@@ -372,6 +379,42 @@ try{
 }catch(e){journal=null;}
 window.__emberWeather=weather;
 window.__emberJournal=journal;
+/* Quests/bounties, crafting economy and wildlife ecology: standalone
+   systems ticked from the main loop below, each failure-isolated so a
+   module error can never take the core game down with it. */
+var quests=null,crafting=null,wildlife=null;
+try{
+  if(window.EmberQuests)quests=window.EmberQuests.create({});
+}catch(e){quests=null;}
+try{
+  if(window.EmberCrafting)crafting=window.EmberCrafting.create({});
+}catch(e){crafting=null;}
+try{
+  if(window.EmberWildlife)wildlife=window.EmberWildlife.create(THREE,scene,{});
+}catch(e){wildlife=null;}
+window.__emberQuests=quests;
+window.__emberCrafting=crafting;
+window.__emberWildlife=wildlife;
+/* Adaptive audio, procedural dungeons, sailing and companions join the
+   same failure-isolated pattern: created once, ticked in the main loop,
+   exposed for panels and debugging, never required by the core quest. */
+var emberAudio=null,dungeons=null,sailing=null,companions=null;
+try{
+  if(window.EmberAudio)emberAudio=window.EmberAudio.create();
+}catch(e){emberAudio=null;}
+try{
+  if(window.EmberDungeons)dungeons=window.EmberDungeons;
+}catch(e){dungeons=null;}
+try{
+  if(window.EmberSailing)sailing=window.EmberSailing.create({THREE:THREE,scene:scene});
+}catch(e){sailing=null;}
+try{
+  if(window.EmberCompanions)companions=window.EmberCompanions.create({});
+}catch(e){companions=null;}
+window.__emberAudio=emberAudio;
+window.__emberDungeons=dungeons;
+window.__emberSailing=sailing;
+window.__emberCompanions=companions;
 var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,900);
 addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   if(!LOWGPU)renderer.setPixelRatio(Math.min(renderer.getPixelRatio(),maxPixelRatio()));
@@ -4945,6 +4988,20 @@ function frame(now){
     if(G.mode!=="pause"&&!G.shopOpen){
       updatePlaySystems(dt,t);
       if(weather)weather.update(dt,t,{x:G.px,y:G.py,z:G.pz});
+      if(crafting&&crafting.tick)crafting.tick(dt);
+      if(emberAudio&&emberAudio.update){
+        if(emberAudio.setEnvironment)emberAudio.setEnvironment({
+          timeOfDay:G.timeOfDay,
+          weather:(weather&&weather.getState)?weather.getState().mode:"clear"
+        });
+        emberAudio.update(dt);
+      }
+      if(sailing&&sailing.update)sailing.update(dt);
+      if(companions&&companions.update)companions.update(dt,{x:G.px,y:G.py,z:G.pz});
+      if(wildlife&&wildlife.update)wildlife.update(dt,t,{x:G.px,y:G.py,z:G.pz},{
+        timeOfDay:G.timeOfDay,
+        weather:(weather&&weather.getState)?weather.getState().mode:"clear"
+      });
       updateSlimes(dt,t);
       updateWisps(dt,t);
       updateTraversal(dt,t);

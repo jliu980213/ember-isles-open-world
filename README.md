@@ -1,0 +1,91 @@
+# Ember Isles — 燃烬群岛
+
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/jliu980213/ember-isles-open-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/jliu980213/ember-isles-open-world/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
+A 3D open-world exploration game in the browser: an archipelago of ember-lit
+islands, three dark lighthouses, and a volcano shrine. Built with Three.js,
+fully offline — no network requests, no build step.
+
+![Cover — village, lighthouses and the volcano](screenshots/1-cover.jpg)
+![Exploring the village — minimap, quest and landmarks](screenshots/2-village.jpg)
+![On the route to a landmark](screenshots/3-route.jpg)
+![Combat on a quest point](screenshots/4-combat.jpg)
+
+## The loop
+
+1. **Collect 12 Ember Shards** scattered across the islands — on cliffs,
+   in ruins, guarded by enemies.
+2. **Light the 3 lighthouses** — each one needs shards and a climb; its
+   beam sweeps the sea and reveals the route onward.
+3. **Face the boss at the Volcano Shrine** — with all three beams lit, the
+   shrine gate opens for the final fight.
+
+Side quests, a village shop and achievements run alongside the main line,
+so exploration always pays off.
+
+## Systems
+
+- **Traversal**: run, jump, **glide** from any height, **climb** cliffs and
+  towers, **dodge roll** — all gated by a **stamina** wheel that refills
+  on the ground.
+- **Combat**: **three-hit combo** sword chain, dodge-roll i-frames,
+  enemy health bars and telegraphed attacks, a multi-phase shrine boss.
+- **World**: procedural island terrain with village, paths, ruins and
+  landmarks; **day/night cycle** with lighthouse beams and village lights
+  at night; sea, sky and weather ambience.
+- **HUD & meta**: **minimap** with quest markers, **quest tracker**,
+  **shop** (spend shards/coins on upgrades and healing), **side quests**,
+  **achievements**, pause menu.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| `W A S D` | Move |
+| Mouse | Camera / look |
+| `Space` | Jump; hold in air to glide |
+| `J` | Attack (press repeatedly for the 3-hit combo) |
+| `K` | Dodge roll |
+| `E` | Interact (talk, light lighthouse, shop, pick up) |
+| `Q` | Use healing item |
+| `P` | Pause |
+
+Climbing is automatic: run into a climbable wall and keep moving up;
+stamina drains while climbing and gliding.
+
+## Run it (offline)
+
+No server, no install, no network:
+
+- Open `game/index.html` directly in a desktop browser (Chrome recommended).
+  The only file it loads is `game/assets/three.min.js`, by relative path.
+- Or run the entrypoint, which copies `game/` and `screenshots/` into an
+  output directory (default `out/`, override with `MAKEFUN_OUTPUT_DIR`)
+  and writes a `dossier.json` describing the entry:
+
+```sh
+node main.ts            # Node 22+
+```
+
+Then open `out/game/index.html`.
+
+## Tech & attribution
+
+- Game code: single self-contained `game/index.html` (HTML/CSS/JS, no
+  external requests — verified by grep: zero `http(s)://` references).
+- Rendering: [Three.js](https://threejs.org/) (`game/assets/three.min.js`),
+  MIT License, © Three.js contributors. The library file is vendored
+  unmodified; this attribution covers its license notice.
+- Music & sound: original, synthesized in-browser with WebAudio — no
+  sampled or third-party audio.
+- Art: all geometry, colors and text are original to this project.
+- License: MIT, see `LICENSE`.
+
+## Submission notes
+
+- Entry for the make.fun bounty **best-open-world-game-20261224-0000**.
+- `vendor/makefun-game.ts`: copied from the official make.fun kit unchanged;
+  `main.ts` imports `buildDossier` from it to write `dossier.json`.
+- Build session records: `transcripts/BUILD_TRANSCRIPT.md`.

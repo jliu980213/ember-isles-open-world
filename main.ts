@@ -23,6 +23,23 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Fail loudly before copying anything if the entry layout is incomplete: a
+// missing game page or screenshot folder would otherwise surface only as a
+// dossier refusal after a partial copy, which is harder to diagnose locally.
+const requiredEntryPaths = [
+  join(here, 'game', 'index.html'),
+  join(here, 'game', 'assets', 'three.min.js'),
+  join(here, 'screenshots'),
+  join(here, 'vendor', 'makefun-game.ts'),
+  join(here, 'LICENSE'),
+];
+const missingEntryPaths = requiredEntryPaths.filter((path) => !existsSync(path));
+if (missingEntryPaths.length > 0) {
+  console.error('main.ts: entry layout incomplete, missing:');
+  for (const path of missingEntryPaths) console.error(`  ${path}`);
+  process.exit(1);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });

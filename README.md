@@ -1,4 +1,4 @@
-# Ember Isles — 燃烬群岛
+# Ember Isles — 12 Shards · 3 Lighthouses · 8 Landmarks · 3-Phase Golem Boss
 
 [![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/jliu980213/ember-isles-open-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
@@ -8,10 +8,10 @@ A 3D open-world exploration game in the browser: an archipelago of ember-lit
 islands, three dark lighthouses, and a volcano shrine. Built with Three.js,
 fully offline — no network requests, no build step.
 
-![Cover — village, lighthouses and the volcano](screenshots/1-cover.jpg)
-![Combat — sword combo vs ember slimes, quest and minimap](screenshots/2-combat.jpg)
-![Gliding over the archipelago at dusk](screenshots/3-glide.jpg)
-![Night — lit lighthouse beam and quest shard](screenshots/4-night-lighthouse.jpg)
+![3-phase golem boss — hero, boss HP bar, 12/12 shards, 3/3 lighthouses](screenshots/1-boss.jpg)
+![Gliding over the archipelago — minimap, quest tracker, lighthouse beam](screenshots/2-glide.jpg)
+![Village NPC shop — 5 upgrades, coin economy](screenshots/3-shop.jpg)
+![Map and landmarks — 8 landmarks, 6 hidden chests, live minimap](screenshots/4-map.jpg)
 
 ## The loop
 

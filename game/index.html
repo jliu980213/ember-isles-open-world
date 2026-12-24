@@ -289,6 +289,8 @@ body.photo #stats,body.photo #quest,body.photo #compass,body.photo #clock,body.p
 <div id="barTop"></div><div id="barBot"></div>
 <div id="errBox"></div>
 <script src="assets/three.min.js"></script>
+<script src="ember-weather.js"></script>
+<script src="ember-journal.js"></script>
 <script>
 "use strict";
 function initGame(){
@@ -353,6 +355,23 @@ renderer.domElement.className="gl";
 document.getElementById("game").appendChild(renderer.domElement);
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xb4d9e8,150,620);
+/* Dynamic weather + exploration journal (ember-weather.js / ember-journal.js).
+   Weather rotates clear -> breeze -> ember-rain -> storm on its own timer and
+   only announces changes while actually playing, so the title screen stays
+   quiet. The journal persists landmark unlocks across sessions. */
+var weather=null,journal=null;
+try{
+  if(window.EmberWeather)weather=window.EmberWeather.create(THREE,scene,{
+    onChange:function(label){
+      if(typeof G!=="undefined"&&G.mode==="play")toast("天气转"+label,1800);
+    }
+  });
+}catch(e){weather=null;}
+try{
+  if(window.EmberJournal)journal=window.EmberJournal.create({});
+}catch(e){journal=null;}
+window.__emberWeather=weather;
+window.__emberJournal=journal;
 var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,900);
 addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   if(!LOWGPU)renderer.setPixelRatio(Math.min(renderer.getPixelRatio(),maxPixelRatio()));
@@ -2442,6 +2461,7 @@ function updateLandmarks(dt){
     if(G.landmarks[l.id])return;
     if(Math.hypot(G.px-l.x,G.pz-l.z)<l.r){
       G.landmarks[l.id]=1;
+      if(journal)journal.record(l.id,l.name);
       var n=Object.keys(G.landmarks).length;
       toast("✦ 发现地标「"+l.name+"」（"+n+"/8）",3200);
       burst(G.px,G.py+2,G.pz,0x6ee8d8,26,2.6,3.6);
@@ -4924,6 +4944,7 @@ function frame(now){
     }
     if(G.mode!=="pause"&&!G.shopOpen){
       updatePlaySystems(dt,t);
+      if(weather)weather.update(dt,t,{x:G.px,y:G.py,z:G.pz});
       updateSlimes(dt,t);
       updateWisps(dt,t);
       updateTraversal(dt,t);

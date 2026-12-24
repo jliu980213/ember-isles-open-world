@@ -88,4 +88,29 @@ Then open `out/game/index.html`.
 - Entry for the make.fun bounty **best-open-world-game-20261224-0000**.
 - `vendor/makefun-game.ts`: copied from the official make.fun kit unchanged;
   `main.ts` imports `buildDossier` from it to write `dossier.json`.
-- Build session records: `transcripts/BUILD_TRANSCRIPT.md`.
+- Build session records are uploaded with the entry as a transcript bundle.
+
+## Systems added in the competition window
+
+- `game/ember-weather.js` — dynamic weather state machine (clear, breeze,
+  ember-rain, storm) with particle systems that follow the player.
+- `game/ember-journal.js` — exploration journal persisting landmark
+  discoveries, achievements and play statistics across sessions.
+- `game/ember-quests.js` — faction quest chains, daily bounties with
+  deterministic generation, NPC dialogue trees and reputation tiers.
+- `game/ember-crafting.js` — gathering nodes, inventory with weight and
+  freshness, crafting stations, cooking, and a three-shop economy with
+  daily price movement and haggling.
+- `game/ember-wildlife.js` — twenty-four species across land, sky and
+  water, biome ecology scoring, fishing, and an insect field guide.
+- `game/ember-audio.js` — adaptive procedural score that follows time of
+  day and weather, plus a synthesized sound-effect library and mixer.
+- `game/ember-dungeons.js` — seeded procedural dungeons: BSP rooms,
+  traps, elite affixes, boss floors, loot tables and expedition scoring.
+- `game/ember-sailing.js` — sail polar physics, currents, port trading
+  routes, ship upgrades, storms and chart exploration.
+- `game/ember-companions.js` — recruitable companions with affinity,
+  skill trees, feeding, evolution and combat orders.
+
+Every module is plain JavaScript with no network access, failure-isolated
+from the core quest, and independently testable under Node.

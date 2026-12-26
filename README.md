@@ -1,4 +1,4 @@
-# Ember Isles — 12 Shards · 3 Lighthouses · 8 Landmarks · 3-Phase Golem Boss
+# Ember Isles — 12 Shards · 3 Lighthouses · 8 Landmarks · 6 Chests · 12 Golden Bells · 6 Sky Rings · Living Village · 3-Phase Golem Boss
 
 [![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/jliu980213/ember-isles-open-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
@@ -10,8 +10,8 @@ fully offline — no network requests, no build step.
 
 ![3-phase golem boss — hero, boss HP bar, 12/12 shards, 3/3 lighthouses](screenshots/1-boss.jpg)
 ![Gliding over the archipelago — minimap, quest tracker, lighthouse beam](screenshots/2-glide.jpg)
-![Village NPC shop — 5 upgrades, coin economy](screenshots/3-shop.jpg)
-![Map and landmarks — 8 landmarks, 6 hidden chests, live minimap](screenshots/4-map.jpg)
+![Village life — NPC quests, market stall, lantern strings, day-night cycle](screenshots/3-village.jpg)
+![Village at night — lit windows, lantern festival, 2/3 lighthouses burning](screenshots/4-night.jpg)
 
 ## The loop
 
@@ -35,6 +35,11 @@ so exploration always pays off.
 - **World**: procedural island terrain with village, paths, ruins and
   landmarks; **day/night cycle** with lighthouse beams and village lights
   at night; sea, sky and weather ambience.
+- **Living village**: wandering villagers on daily routes, chickens and
+  sheep, a turning **windmill**, market clutter, stone lanterns, laundry
+  lines, pollen and falling leaves.
+- **Collect & fly**: **12 golden bells** hidden across the isles, **6 sky
+  rings** to glide through, **wishing stones** that grant a small blessing.
 - **HUD & meta**: **minimap** with quest markers, **quest tracker**,
   **shop** (spend shards/coins on upgrades and healing), **side quests**,
   **achievements**, pause menu.
